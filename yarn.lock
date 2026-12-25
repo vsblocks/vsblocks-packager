@@ -7679,8 +7679,8 @@ scratch-sb1-converter@0.2.7:
 
 "scratch-svg-renderer@github:PenguinMod/penguinmod-svg-renderer#develop":
   version "1.0.0"
-  uid "62a2be1e440ff6993cf5a5f5fac6f8ac60423bfb"
-  resolved "https://codeload.github.com/PenguinMod/penguinmod-svg-renderer/tar.gz/62a2be1e440ff6993cf5a5f5fac6f8ac60423bfb"
+  uid bdda33d159e90bdcf04ae1fa300ced022afaae09
+  resolved "https://codeload.github.com/PenguinMod/penguinmod-svg-renderer/tar.gz/bdda33d159e90bdcf04ae1fa300ced022afaae09"
   dependencies:
     "@turbowarp/nanolog" "^0.2.0"
     base64-js "1.2.1"
