@@ -1,5 +1,6 @@
 import optimizeSb3Json from "./minify/sb3";
 import { downloadProjectFromBuffer } from "@turbowarp/sbdl";
+import mergeSbscript from "./merge-sbscript";
 
 const unknownAnalysis = () => ({
     stageVariables: [],
@@ -133,7 +134,10 @@ export const downloadProject = async (
         },
     };
 
-    const project = await downloadProjectFromBuffer(projectData, options);
+    const project = await downloadProjectFromBuffer(
+        await mergeSbscript(projectData),
+        options,
+    );
     if (project.type !== "sb3" || project.type === "pm") {
         project.type = "blob";
     }
