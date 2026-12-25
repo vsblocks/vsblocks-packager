@@ -1,4 +1,4 @@
-# TurboWarp Packager
+# VsBlocks Packager
 
 https://packager.turbowarp.org/
 
