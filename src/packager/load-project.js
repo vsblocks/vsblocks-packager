@@ -1,7 +1,7 @@
 import { readAsArrayBuffer } from "../common/readers";
 import request from "../common/request";
 import { AbortError } from "../common/errors";
-import pmpProtobuf from "pmp-protobuf";
+import { protobufToJson } from "pmp-protobuf";
 
 const downloadProject = async (buffer, progressCallback, pid = 0) => {
     const controller =
@@ -45,7 +45,7 @@ const fromURL = async (url, progressCallback, isProtobuf = false, pid = 0) => {
     if (isProtobuf) {
         // this is very hacky, the stringify & encode disgusts me, but it's a lot easier than forking our own version of sbdl
         buffer = new TextEncoder().encode(
-            JSON.stringify(pmpProtobuf.protobufToJson(new Uint8Array(buffer))),
+            JSON.stringify(protobufToJson(new Uint8Array(buffer))),
         );
     }
     return downloadProject(buffer, progressCallback, pid);
