@@ -3,12 +3,23 @@ import request from "../common/request";
 import { AbortError } from "../common/errors";
 import { protobufToJson } from "pmp-protobuf";
 
+// After a new deploy, a page that was already open or cached still asks for the old files, which
+// no longer exist. Reloading gets the new ones. Only reload once, to never loop.
+const reloadIfOutdated = (error) => {
+  const KEY = "reloadedForChunkError";
+  if (error.name === "ChunkLoadError" && !sessionStorage.getItem(KEY)) {
+    sessionStorage.setItem(KEY, "1");
+    location.reload();
+  }
+  throw error;
+};
+
 const downloadProject = async (buffer, progressCallback, pid = 0) => {
     const controller =
         typeof AbortController === "function" && new AbortController();
     const downloadProject = await import(
         /* webpackChunkName: "downloader" */ "./download-project.js"
-    );
+    ).catch(reloadIfOutdated);
     let reject;
     return {
         promise: new Promise((_resolve, _reject) => {

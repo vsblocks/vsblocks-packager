@@ -7,7 +7,7 @@ const base = location.pathname.substr(0, location.pathname.indexOf('sw.js'));
 
 self.addEventListener('install', event => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS.map(i => i === '' ? base : i))));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS.map(i => i === '' ? new Request(base, {cache: 'reload'}) : i))));
 });
 
 self.addEventListener('activate', event => {
@@ -16,9 +16,9 @@ self.addEventListener('activate', event => {
   );
 });
 
-const fetchWithTimeout = (req) => new Promise((resolve, reject) => {
+const fetchWithTimeout = (req, options) => new Promise((resolve, reject) => {
   const timeout = setTimeout(reject, 5000);
-  fetch(req)
+  fetch(req, options)
     .then((res) => {
       clearTimeout(timeout);
       resolve(res);
@@ -43,7 +43,7 @@ self.addEventListener('fetch', event => {
       );
     } else {
       event.respondWith(
-        fetchWithTimeout(event.request).catch(() => caches.match(new Request(url)))
+        fetchWithTimeout(event.request.url, {cache: 'no-cache'}).catch(() => caches.match(new Request(url)))
       );
     }
   }
